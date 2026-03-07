@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "farsibench"
+version = "0.1.0"
+description = "Benchmark suite for evaluating LLM performance on Farsi/Persian ASR and translation"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "typer>=0.9.0",
+    "rich>=13.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "httpx>=0.27.0",
+    "datasets>=2.14.0",
+    "soundfile>=0.12.0",
+    "jiwer>=3.0.0",
+    "sacrebleu>=2.3.0",
+    "openai-whisper>=20231117",
+    "openai>=2.26.0",
+    "anthropic>=0.40.0",
+    "google-genai>=1.66.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=4.0", "ruff>=0.1.0", "mypy>=1.0"]
+comet = ["unbabel-comet>=2.2.0"]
+elevenlabs = ["elevenlabs>=1.0.0"]
+youtube = ["yt-dlp>=2024.0"]
+
+[project.scripts]
+farsibench = "farsibench.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/farsibench"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/farsibench/results/html_dashboard.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

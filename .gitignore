@@ -1,0 +1,52 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Environment
+.env
+
+# Results (keep summary, ignore raw data)
+results/*.json
+results/*.csv
+results/*.html
+!results/summary.md
+
+# Audio cache
+.cache/
+*.wav
+*.mp3
+*.flac
+
+# HuggingFace datasets cache
+datasets_cache/
+
+# COMET model cache
+.comet_cache/
+
+# Caches
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Logs
+logs/
+
+# uv lock (reproducible, commit it)
+# uv.lock is committed
+
+# OS
+.DS_Store
+Thumbs.db

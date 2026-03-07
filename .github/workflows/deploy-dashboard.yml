@@ -1,0 +1,49 @@
+name: Deploy Dashboard
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "results/**"
+      - "src/farsibench/results/html_dashboard.py"
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          version: "latest"
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Generate dashboard
+        run: |
+          mkdir -p deploy
+          if [ -f results/results.json ]; then
+            uv run farsibench dashboard \
+              --input results/results.json \
+              --output deploy/index.html
+          else
+            echo "<html><body><h1>FarsiBench</h1><p>No results yet.</p></body></html>" > deploy/index.html
+          fi
+
+      - name: Deploy to Vercel
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          working-directory: deploy
+          vercel-args: "--prod"
