@@ -43,6 +43,7 @@ class FleursLoader(DatasetLoader):
             "fa_ir",
             split="test",
             cache_dir=str(cache_dir / "fleurs"),
+            trust_remote_code=True,
         )
 
         log.info("Downloading FLEURS en_us test split...")
@@ -51,6 +52,7 @@ class FleursLoader(DatasetLoader):
             "en_us",
             split="test",
             cache_dir=str(cache_dir / "fleurs"),
+            trust_remote_code=True,
         )
         log.info("FLEURS download complete.")
 
@@ -71,6 +73,7 @@ class FleursLoader(DatasetLoader):
             "fa_ir",
             split="test",
             cache_dir=str(cache_dir / "fleurs"),
+            trust_remote_code=True,
         )
 
         log.info("Loading FLEURS en_us test split...")
@@ -79,6 +82,7 @@ class FleursLoader(DatasetLoader):
             "en_us",
             split="test",
             cache_dir=str(cache_dir / "fleurs"),
+            trust_remote_code=True,
         )
 
         # Build English lookup by id

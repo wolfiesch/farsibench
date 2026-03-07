@@ -151,6 +151,7 @@ def benchmark(
 
     # Serialize dataclasses to JSON
     import dataclasses
+    from enum import Enum
 
     def _to_dict(obj: object) -> object:
         if dataclasses.is_dataclass(obj) and not isinstance(obj, type):
@@ -159,6 +160,8 @@ def benchmark(
             return [_to_dict(item) for item in obj]
         if isinstance(obj, dict):
             return {k: _to_dict(v) for k, v in obj.items()}
+        if isinstance(obj, Enum):
+            return obj.value
         if isinstance(obj, Path):
             return str(obj)
         return obj
@@ -175,12 +178,15 @@ def benchmark(
     table.add_column("Adapter", style="bold")
     table.add_column("Samples")
 
+    table.add_column("Cost")
+
     if resolved_track == Track.TRANSCRIPTION:
         table.add_column("Mean WER")
         table.add_column("Mean CER")
         for s in results.summaries:
             table.add_row(
                 s.adapter_name, str(s.num_samples),
+                f"${s.total_cost_usd:.4f}",
                 f"{s.mean_wer:.3f}", f"{s.mean_cer:.3f}",
             )
     else:
@@ -189,10 +195,10 @@ def benchmark(
         for s in results.summaries:
             table.add_row(
                 s.adapter_name, str(s.num_samples),
+                f"${s.total_cost_usd:.4f}",
                 f"{s.mean_bleu:.1f}", f"{s.mean_chrf:.1f}",
             )
 
-    table.add_column("Cost")
     console.print(table)
 
 
@@ -213,10 +219,21 @@ def report(
     # Reconstruct BenchmarkResults for rendering
     from farsibench.models import AdapterSummary, BenchmarkResults, Track
 
+    def _parse_track(val: str) -> Track:
+        """Parse track from JSON - handles both 'transcription' and 'Track.TRANSCRIPTION'."""
+        try:
+            return Track(val)
+        except ValueError:
+            # Legacy format: "Track.TRANSCRIPTION" -> extract the value
+            for t in Track:
+                if t.name in val.upper():
+                    return t
+            return Track.TRANSCRIPTION
+
     summaries = [
         AdapterSummary(
             adapter_name=s["adapter_name"],
-            track=Track(s["track"]),
+            track=_parse_track(s["track"]),
             num_samples=s["num_samples"],
             mean_wer=s.get("mean_wer", 0),
             mean_cer=s.get("mean_cer", 0),

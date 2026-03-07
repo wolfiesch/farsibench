@@ -64,7 +64,7 @@ class TestFleursLoader:
             {"id": 2, "transcription": "Second text"},
         ]
 
-        def mock_load_dataset(name, lang, split, cache_dir):
+        def mock_load_dataset(name, lang, split, cache_dir, **kwargs):
             if lang == "fa_ir":
                 return mock_fa
             return mock_en
@@ -96,7 +96,7 @@ class TestFleursLoader:
         ]
         mock_en = [{"id": i, "transcription": f"Text {i}"} for i in range(10)]
 
-        def mock_load_dataset(name, lang, split, cache_dir):
+        def mock_load_dataset(name, lang, split, cache_dir, **kwargs):
             if lang == "fa_ir":
                 return mock_fa
             return mock_en
@@ -129,7 +129,7 @@ class TestFleursLoader:
         ]
         mock_en = [{"id": 1, "transcription": "Text"}]
 
-        def mock_load_dataset(name, lang, split, cache_dir):
+        def mock_load_dataset(name, lang, split, cache_dir, **kwargs):
             if lang == "fa_ir":
                 return mock_fa
             return mock_en

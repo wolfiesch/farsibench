@@ -13,6 +13,7 @@ from farsibench.models import BenchmarkResults
 def render_json(results: BenchmarkResults, output_path: Path) -> None:
     """Save results to JSON."""
     import dataclasses
+    from enum import Enum
 
     def _to_dict(obj: object) -> object:
         if dataclasses.is_dataclass(obj) and not isinstance(obj, type):
@@ -21,6 +22,8 @@ def render_json(results: BenchmarkResults, output_path: Path) -> None:
             return [_to_dict(item) for item in obj]
         if isinstance(obj, dict):
             return {k: _to_dict(v) for k, v in obj.items()}
+        if isinstance(obj, Enum):
+            return obj.value
         if isinstance(obj, Path):
             return str(obj)
         return obj
